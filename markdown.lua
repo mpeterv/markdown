@@ -255,8 +255,8 @@ end
 -- Unprotects the specified text by expanding all the nonces
 local function unprotect(text)
    for k,v in pairs(PD.blocks) do
-      v = v:gsub("%%", "%%%%")
-      text = text:gsub(k, v)
+      local escaped_v = v:gsub("%%", "%%%%")
+      text = text:gsub(k, escaped_v)
    end
    return text
 end
@@ -687,8 +687,8 @@ end
 local function unescape_special_chars(t)
    local tin = t
    for k,v in pairs(escape_table) do
-      k = k:gsub("%%", "%%%%")
-      t = t:gsub(v,k)
+      local escaped_k = k:gsub("%%", "%%%%")
+      t = t:gsub(v,escaped_k)
    end
    if t ~= tin then t = unescape_special_chars(t) end
    return t
